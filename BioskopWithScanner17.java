@@ -4,29 +4,61 @@ public class BioskopWithScanner17 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int baris, kolom;
+        int baris, kolom, menu;
         String nama, next;
 
         String[][] penonton = new String[4][2];
 
-        while (true) {
-            System.out.print("Masukkan nama: ");
-            nama = sc.nextLine();
-            System.out.print("Masukkan baris: ");
-            baris = sc.nextInt();
-            System.out.print("Masukkan kolom: ");
-            kolom = sc.nextInt();
+        do {
+            System.out.println("\n=== Daftar menu ===");
+            System.out.println("1. Input data penonton");
+            System.out.println("2. Tampilkan daftar penonton");
+            System.out.println("3. Exit");
+            System.out.print("Pilih menu: ");
+            menu = sc.nextInt();
             sc.nextLine();
 
-            penonton[baris-1][kolom-1] = nama;
+            switch (menu) {
+                case 1:
+                    while (true) {
+                        System.out.print("Masukkan nama: ");
+                        nama = sc.nextLine();
+                        System.out.print("Masukkan baris: ");
+                        baris = sc.nextInt();
+                        System.out.print("Masukkan kolom: ");
+                        kolom = sc.nextInt();
+                        sc.nextLine();
 
-            System.out.print("Input penonton lainnya? (y/n): ");
-            next = sc.nextLine();
+                        penonton[baris-1][kolom-1] = nama;
 
-            if (next.equalsIgnoreCase("n")) {
-                break;
+                        System.out.print("Input penonton lainnya? (y/n): ");
+                        next = sc.nextLine();
+
+                        if (next.equalsIgnoreCase("n")) {
+                            break;
+                        }
+                    }
+                    break;
+
+                    case 2:
+                        System.out.println("\nDaftar Penonton: ");
+                        for (int i = 0; i < penonton.length; i++) {
+                            for (int j = 0; j < penonton[i].length; j++) {
+                                System.out.print(penonton[i][j] + "\t");
+                            }
+                            System.out.println();
+                        }
+                        break;
+                    
+                        case 3: 
+                        System.out.println("Terima Kasih");
+                        break;
+            
+                default:
+                    System.out.println("Menu tidak valid!");
             }
-        }
+        } while (menu != 3);
+
         sc.close();
     }
 }
