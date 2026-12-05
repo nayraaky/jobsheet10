@@ -55,7 +55,8 @@ public class BioskopWithScanner17 {
                         System.out.println("\nDaftar Penonton: ");
                         for (int i = 0; i < penonton.length; i++) {
                             for (int j = 0; j < penonton[i].length; j++) {
-                                System.out.print(penonton[i][j] + "\t");
+                                String bintang = (penonton[i][j] == null) ? "***" : penonton[i][j];
+                                System.out.print(bintang + "\t");
                             }
                             System.out.println();
                         }
