@@ -33,6 +33,8 @@ public class BioskopWithScanner17 {
     
                             if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
                                 System.out.println("Kursi tidak tersedia! Baris 1-" + penonton.length + ", kolom 1-" + penonton[0].length);
+                            } else if (penonton[baris - 1][kolom - 1] != null) {
+                                System.out.println("Kursi sudah terisi oleh " + penonton[baris - 1][kolom - 1] + ". Pilih kursi lainnya!");
                             } else {
                                 break;
                             }
